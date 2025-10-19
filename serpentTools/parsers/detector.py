@@ -96,17 +96,6 @@ class DetectorReader(BaseReader):
                            .format(name))
         self.detectors[name] = detectorFactory(name, bins, grids)
 
-    def _precheck(self):
-        """ Count how many detectors are in the file."""
-        with open(self.filePath) as fh:
-            for line in fh:
-                sline = line.split()
-                if not sline:
-                    continue
-                if 'DET' in sline[0]:
-                    return
-        warn("No detectors in pre-checking {}".format(self.filePath))
-
     def _postcheck(self):
         if not self.detectors:
             warn("No detectors stored from file {}".format(self.filePath))
