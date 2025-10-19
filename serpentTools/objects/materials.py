@@ -109,10 +109,8 @@ class DepletedMaterialBase(NamedObject):
 
     @property
     def mdens(self):
-        if 'mdens' not in self.data:
-            raise AttributeError('Mass densities for material {} has not been '
-                                 'loaded'.format(self.name))
-        return self.data['mdens']
+        """TODO: Implement this function"""
+        pass
 
     def _getIsoID(self, isotopes):
         """Return the row indices that correspond to specfic isotopes."""

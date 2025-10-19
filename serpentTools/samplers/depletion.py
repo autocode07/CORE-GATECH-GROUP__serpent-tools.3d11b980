@@ -384,7 +384,5 @@ class SampledDepletedMaterial(SampledContainer, DepletedMaterialBase):
 
 def sigmaLabel(ax, xlabel, ylabel, sigma=None):
     """Label the axes on a figure with some uncertainty."""
-    confStr = r'$\pm{} \sigma$'.format(sigma) if sigma is not None else ''
-    ax.set_xlabel(xlabel + confStr)
-    ax.set_ylabel(ylabel + confStr)
-    return ax
+    """TODO: Implement this function"""
+    pass

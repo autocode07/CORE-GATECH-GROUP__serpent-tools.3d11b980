@@ -378,27 +378,8 @@ class Detector(NamedObject):
         ["reaction", ]
 
         """
-        assert self.bins is not None, "No bin data present on {}".format(self)
-
-        if self.bins.shape[0] == 1:
-            return self.bins[0, -2], self.bins[0, -1], {}
-
-        shape = []
-        indexes = []
-
-        # See if the time column has been inserted
-        nameStart = 2 if self.bins.shape[1] == 12 else 1
-        for colIx, indexName in enumerate(self.DET_COLS[nameStart:-2],
-                                          start=1):
-            uniqueVals = unique(self.bins[:, colIx])
-            if len(uniqueVals) > 1:
-                indexes.append(indexName)
-                shape.append(len(uniqueVals))
-
-        tallies = self.bins[:, -2].reshape(shape)
-        errors = self.bins[:, -1].reshape(shape)
-
-        return tallies, errors, indexes
+        """TODO: Implement this function"""
+        pass
 
     def slice(self, fixed, data='tallies'):
         """

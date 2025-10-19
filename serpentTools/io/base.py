@@ -23,23 +23,24 @@ class BaseConverter(ABC):
     """
 
     def __init__(self, container, output):
-        self.checkContainerReq(container)
-        self.checkImports()
-        self.container = container
-        self.output = output
+        """TODO: Implement this function"""
+        pass
 
     def checkContainerReq(self, container):
         """Ensure that the requirements to convert are met"""
+        """TODO: Implement this function"""
         pass
 
     def checkImports(self):
         """Ensure that any required libraries are included"""
+        """TODO: Implement this function"""
         pass
 
     @abstractmethod
     def convert(self, *args, **kwargs):
         """Perform the conversion"""
-        raise NotImplementedError
+        """TODO: Implement this function"""
+        pass
 
 
 class MatlabConverter(BaseConverter):

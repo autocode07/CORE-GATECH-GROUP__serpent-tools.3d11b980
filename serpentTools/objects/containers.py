@@ -211,14 +211,14 @@ class HomogUniv(NamedObject):
                                   extras or '')
 
     def addData(self, variableName, variableValue, uncertainty=False):
-        r"""
+        """
         Sets the value of the variable and, optionally, the associate s.d.
 
         .. versionadded:: 0.5.0
 
             Reshapes scattering matrices according to setting
             ``xs.reshapeScatter``. Matrices are of the form
-            :math:`S[i, j]=\Sigma_{s,i\rightarrow j}`
+            :math:`S[i, j]=\\Sigma_{s,i\\rightarrow j}`
 
         .. warning::
 
@@ -239,23 +239,8 @@ class HomogUniv(NamedObject):
             If the uncertainty flag is not boolean
 
         """
-        if not isinstance(uncertainty, bool):
-            raise TypeError('The variable uncertainty has type {}, '
-                            'should be boolean.'.format(type(uncertainty)))
-
-        value = self._cleanData(variableName, variableValue)
-        if variableName in HOMOG_VAR_TO_ATTR:
-            value = value if variableValue.size > 1 else value[0]
-            setattr(self, HOMOG_VAR_TO_ATTR[variableName], value)
-            return
-
-        name = convertVariableName(variableName)
-        # 2. Pointer to the proper dictionary
-        setter = self._lookup(name, uncertainty)
-        # 3. Check if variable is already present. Then set the variable.
-        if name in setter:
-            warning("The variable {} will be overwritten".format(name))
-        setter[name] = value
+        """TODO: Implement this function"""
+        pass
 
     def _cleanData(self, name, value):
         """

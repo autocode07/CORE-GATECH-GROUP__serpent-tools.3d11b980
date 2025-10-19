@@ -14,7 +14,7 @@ from serpentTools.utils import convertVariableName, str2vec
 from serpentTools.parsers.base import BaseReader
 
 
-class SensitivityReader(BaseReader):
+class SensitivityReader():
     """
     Class for reading sensitivity files
 

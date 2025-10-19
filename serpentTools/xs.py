@@ -365,9 +365,8 @@ class BranchCollector(object):
         >>> col.axis = [1, 2, 3, 4]
         ValueError("Current axis has 5 dimensions, not 4")
         """
-        if self._axis is None:
-            raise AttributeError("Axis not set. Collect first.")
-        return self._axis
+        """TODO: Implement this function"""
+        pass
 
     @axis.setter
     def axis(self, value):

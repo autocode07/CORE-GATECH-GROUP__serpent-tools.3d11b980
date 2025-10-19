@@ -82,40 +82,5 @@ class BumatReader(MaterialReader):
                     .format(noNucs))
 
     def _read(self):
-
-        self.materials = {}
-        buMatch = None
-        curMat = None
-        with open(self.filePath) as stream:
-            for line in stream:
-                line = line.strip()
-                if not line:
-                    continue
-                # check burnup
-                if buMatch is None:
-                    buMatch = BU_REGEX.search(line)
-                    if buMatch is not None:
-                        self.burnup, self.days = [
-                            float(xx) for xx in buMatch.groups()]
-                        continue
-                elif line[0] == '%':
-                    continue
-                entries = line.split()
-                if entries[0] == 'mat':
-                    curMat = entries[1]
-                    density = float(entries[2])
-                    if len(entries) > 3:
-                        extras = ' '.join(entries[3:])
-                    else:
-                        extras = ''
-                    self.materials[curMat] = {
-                        'density': density,
-                        'extras': extras,
-                        'nuclides': {},
-                    }
-                    continue
-                isoMatch = NUC_REGEX.search(line)
-                if not isoMatch:
-                    continue
-                isotope, density = isoMatch.groups()[:2]
-                self.materials[curMat]['nuclides'][isotope] = float(density)
+        """TODO: Implement this function"""
+        pass
